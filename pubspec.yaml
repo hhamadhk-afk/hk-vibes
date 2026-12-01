@@ -1,0 +1,17 @@
+name: loop_app
+description: Short video sharing app
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+  firebase_storage: ^12.3.2
+  video_player: ^2.9.1
+  image_picker: ^1.1.2
+flutter:
+  uses-material-design: true
