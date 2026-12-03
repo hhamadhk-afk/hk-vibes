@@ -17,7 +17,7 @@ class LoopApp extends StatelessWidget {
   const LoopApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Loop',
+        title: 'HK Vibes',
         theme: ThemeData.dark(useMaterial3: true).copyWith(
           colorScheme: ColorScheme.fromSeed(
               seedColor: const Color(0xFFFF8A3D), brightness: Brightness.dark),
@@ -63,7 +63,7 @@ class _AuthPageState extends State<AuthPage> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(children: [
-              const Text('Loop', style: TextStyle(fontSize: 44, fontWeight: FontWeight.w800)),
+              const Text('HK Vibes', style: TextStyle(fontSize: 44, fontWeight: FontWeight.w800)),
               const SizedBox(height: 24),
               TextField(controller: email, keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(labelText: 'Email')),
