@@ -29,6 +29,27 @@ jobs:
       - name: Generate Android project
         run: flutter create --platforms=android .
 
+      - name: Set stable NDK version
+        run: |
+          sed -i 's/ndkVersion = flutter.ndkVersion/ndkVersion = "27.0.12077973"/' android/app/build.gradle.kts
+
+      - name: Install Android NDK
+        run: |
+          set -e
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses
+          installed=0
+          for attempt in 1 2 3; do
+            if "$SDKMANAGER" --install "ndk;27.0.12077973"; then
+              installed=1
+              break
+            fi
+            rm -rf "$ANDROID_HOME/ndk/27.0.12077973"
+            rm -rf "$ANDROID_HOME/.temp/"*
+            sleep 10
+          done
+          test "$installed" = 1
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -40,3 +61,4 @@ jobs:
         with:
           name: HK-Vibes-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+
