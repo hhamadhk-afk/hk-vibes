@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "712069572270",
+    "project_id": "globix-f139c",
+    "storage_bucket": "globix-f139c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712069572270:android:ae16e3e45586b49c4eaf3f",
+        "android_client_info": {
+          "package_name": "com.example.hk_vibes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpkJnnzKHstFqRkJp4VePSnHMw9DQVW4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
