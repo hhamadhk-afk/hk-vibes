@@ -1,5 +1,5 @@
 
-name: Build HK Vibes APK
+name: Build Globix APK
 
 on:
   workflow_dispatch:
@@ -28,6 +28,16 @@ jobs:
 
       - name: Generate Android project
         run: flutter create --platforms=android .
+
+      - name: Configure Firebase
+        run: |
+          cp google-services.json android/app/google-services.json
+          sed -i '/plugins {/a\    id("com.google.gms.google-services") version "4.4.2" apply false' android/settings.gradle.kts
+          sed -i '/plugins {/a\    id("com.google.gms.google-services")' android/app/build.gradle.kts
+
+      - name: Set Globix app name
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="Globix"/' android/app/src/main/AndroidManifest.xml
 
       - name: Set stable NDK version
         run: |
@@ -59,6 +69,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: HK-Vibes-APK
+          name: Globix-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-
